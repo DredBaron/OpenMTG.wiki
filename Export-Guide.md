@@ -23,3 +23,7 @@ A `collection.json` export will include:
 | `notes` | Any personal notes |
 | `price_usd` | Non-foil Scryfall price |
 | `price_usd_foil` | Foil Scryfall price |
+
+Best used for backups, data analysis, or importing into other tools.
+
+2. CSV
