@@ -15,3 +15,15 @@ Sets the condition for every card in the list. Options are NM, LP, MP, HP, and D
 
 - Mark all as Foil
 If checked, every card in the import is flagged as foil. Useful when importing a foil-only list separately.
+
+### After-Import
+
+OpenMTG looks up each line against Scryfall. Large lists may take a moment due to rate limiting. When complete, the modal shows:
+
+- Cards Imported
+How many lines were successfully added to your collection
+
+- Skipped
+How many lines failed, highlighted in red if any
+
+Any lines that could not be imported are listed individually so you can correct and re-import them
