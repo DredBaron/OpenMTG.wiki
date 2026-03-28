@@ -4,6 +4,7 @@ To update OpenMTG to the latest version:
 
 ```bash
 docker compose pull
+
 docker compose up
 ```
 Docker compose pull fetches the latest `ghcr.io/dredbaron/openmtg:latest` image. The `docker compose up -d` restarts only containers whose image has changed. Database migrations run automatically when the app container starts. The app will not start until the `db` container passes its health check, so there is no risk of migrations running against an unavailable database.
