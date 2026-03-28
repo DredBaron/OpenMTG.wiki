@@ -1,0 +1,60 @@
+The best way to start is with [Docker Compose](https://docs.docker.com/compose/install/)
+
+Pull the container image
+
+```bash
+docker pull ghcr.io/dredbaron/openmtg:latest
+```
+
+Create your `.env` environment file
+
+```env
+POSTGRES_DB=openmtg
+POSTGRES_USER=openmtg
+DB_PASSWORD=your_secure_password_here
+JWT_SECRET=your_long_random_secret_here
+DATA_PATH=./data
+CONFIG_PATH=./config
+```
+
+Create the `docker-compose.yml` file
+
+```docker
+services:
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA_PATH}:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      retries: 5
+
+  app:
+    build: .
+    image: ghcr.io/dredbaron/openmtg:latest
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${DB_PASSWORD}@db/${POSTGRES_DB}
+      JWT_SECRET: ${JWT_SECRET}
+      CONFIG_PATH: /config
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ${CONFIG_PATH}:/config
+```
+
+Spin up the container with Docker Compose
+
+```bash
+docker compose up
+```
