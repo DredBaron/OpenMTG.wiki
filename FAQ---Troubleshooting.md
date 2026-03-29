@@ -12,7 +12,7 @@ OpenMTG does not have open registration. Only admins can create user accounts vi
 
 - "I lost access to my admin account"
 
-This would require a database-level fix. W.I.P. If this happens, please report in Issues, this will launch a proper investigation.
+This requires a database-level fix. Navigate to the Wiki page for [Admin Lockout](https://github.com/DredBaron/OpenMTG/wiki/Admin-Lockout).
 
 ### Cards & Importing
 
