@@ -4,7 +4,7 @@ OpenMTG does not have access to reliable usage metrics through GitHub or the Scr
 
 If enabled, a random ID is generated and stored locally in your database. Once per day, a small heartbeat request is sent. This allows the development team to estimate active user counts over time.
 
-## Data collected
+## Data Collected
 An anonymous unique ID and a UTC timestamp. This ID is only created after opting in and is permanently deleted if you opt out.
 
 To suppress all telemetry prompts and options permanently, add the following to your .env file:
