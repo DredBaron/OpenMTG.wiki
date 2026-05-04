@@ -59,3 +59,7 @@ Spin up the container with Docker Compose
 ```bash
 docker compose up
 ```
+
+### User Settings via Admin panel
+
+Of note is the ability for any Admin to change the preferred currency of a user. Within the User Management page, each user will have a drop-down which contains all available currencies. Changes are saves immediately, and should not require a page refresh.
