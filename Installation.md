@@ -1,3 +1,5 @@
+### Install with Docker Compose
+
 The best way to start is with [Docker Compose](https://docs.docker.com/compose/install/)
 
 Pull the container image
