@@ -37,4 +37,4 @@ Click the trash icon on any entry to remove it from your Wishlist. Price history
 
 ## Views
 
-The Wishlist supports **List** and **Grid** views, toggled in the top-right. Last selection is saved as user preference and is saved per-browser.
+The Wishlist supports **List** and **Grid** views, toggled in the top-right. Grid view shows card images with quantity badges and hover actions. Last selection is saved as user preference and is saved per-browser.
