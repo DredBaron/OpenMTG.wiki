@@ -4,7 +4,7 @@ OpenMTG supports USD and EUR natively. Admins can add additional currencies (CAD
 
 ## Adding a Currency
 
-- Navigate to **Admin** > **Currencies**
+- Navigate to **Admin** > **Converted Currencies**
 - Enter the 3-letter ISO currency code (e.g. CAD)
 - Enter a display symbol (e.g. CA$, AU$, £, ¥)
 - Click `Add`
