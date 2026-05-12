@@ -21,7 +21,7 @@ Click the delete icon next to any custom currency. Any users with that currency 
 
 ## Setting a User's Currency
 
-In **Admin** > User **Management**, each user has a currency dropdown. Changes take effect immediately without a page reload.
+In **Admin** > **User Management**, each user has a currency dropdown. Changes take effect immediately without a page reload.
 
 ## Notes
 
