@@ -1,14 +1,14 @@
-### Install with Docker Compose
+# Install with Docker Compose
 
 The best way to start is with [Docker Compose](https://docs.docker.com/compose/install/)
 
-Pull the container image
+## Pull the container image
 
 ```bash
 docker pull ghcr.io/dredbaron/openmtg:latest
 ```
 
-Create your `.env` environment file
+## Create your `.env` environment file
 
 ```env
 POSTGRES_DB=openmtg
@@ -19,7 +19,7 @@ DATA_PATH=./data
 CONFIG_PATH=./config
 ```
 
-Create the `docker-compose.yml` file
+## Create the `docker-compose.yml` file
 
 ```docker
 services:
@@ -56,12 +56,12 @@ services:
       - ${CONFIG_PATH}:/config
 ```
 
-Spin up the container with Docker Compose
+## Spin up the container with Docker Compose
 
 ```bash
 docker compose up
 ```
 
-### User Settings via Admin panel
+## User Settings via Admin panel
 
 Of note is the ability for any Admin to change the preferred currency of a user. Within the User Management page, each user will have a drop-down which contains all available currencies. Changes are saved immediately, and should not require a page refresh.
