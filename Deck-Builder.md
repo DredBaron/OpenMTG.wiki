@@ -1,5 +1,3 @@
-## Deck Builder
-
 The Deck Builder lets users construct and manage Magic: The Gathering decklists. Cards can be drawn from user collection or added as unowned references.
 
 ## Creating a Deck
