@@ -2,8 +2,6 @@
 
 OpenMTG adjusts the displayed price of each card based on its condition. A Near Mint card shows the full Scryfall price, where cards in worse condition show a proportionally lower value.
 
----
-
 ## Multiplier Table
 
 | Condition | Code | Multiplier | Effect on price |
@@ -13,8 +11,6 @@ OpenMTG adjusts the displayed price of each card based on its condition. A Near 
 | Moderately Played | MP | 0.50 | 50% of Scryfall price |
 | Heavily Played | HP | 0.25 | 25% of Scryfall price |
 | Damaged | DMG | 0.10 | 10% of Scryfall price |
-
----
 
 ## Where This Applies
 
@@ -28,8 +24,6 @@ They do **not** affect:
 - The raw price stored from Scryfall (that is always the NM market price)
 - Wishlist price tracking - wishlist uses the raw Scryfall price against your target price, not the condition-adjusted value
 
----
-
 ## Example
 
 You have 4x Lightning Bolt (LP). Scryfall reports the current price as $2.00.
@@ -39,8 +33,6 @@ You have 4x Lightning Bolt (LP). Scryfall reports the current price as $2.00.
 | 4 | LP | 0.75 | $1.50 | $6.00 |
 
 Without condition multipliers, the same 4 copies would show as $8.00. The multiplier attempts to reflect resale value as a Lightly Played card typically trades for less than NM.
-
----
 
 ## Source
 
