@@ -1,5 +1,3 @@
-# API Reference
-
 OpenMTG's backend is built with FastAPI, which automatically generates interactive API documentation. The live docs always reflect the current API with no separate maintenance required.
 
 ## Accessing the Docs
