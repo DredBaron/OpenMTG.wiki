@@ -1,5 +1,3 @@
-# Playgroup / Shared Instance Setup
-
 OpenMTG supports multiple user accounts on a single server, making it practical to share one instance with friends or a playgroup. This page covers how to think about that setup, how to get everyone onboarded, and what hardware to expect.
 
 ## How It Works
