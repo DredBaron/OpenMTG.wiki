@@ -1,5 +1,3 @@
-## Wishlist
-
 The Wishlist lets users track cards they want to acquire. Each entry records the current Scryfall price, an optional target price, and up to 90 days of price history.
 
 ## Adding a Card
