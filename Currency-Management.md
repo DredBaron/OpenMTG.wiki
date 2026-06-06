@@ -1,5 +1,3 @@
-## Currency Management
-
 OpenMTG supports USD and EUR natively. Admins can add additional currencies (CAD, GBP, AUD, etc.) through the Admin panel. Exchange rates are fetched automatically and do not require manual maintenance.
 
 ## Adding a Currency
