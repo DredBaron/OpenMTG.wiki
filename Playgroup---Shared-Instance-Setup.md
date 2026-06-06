@@ -2,8 +2,6 @@
 
 OpenMTG supports multiple user accounts on a single server, making it practical to share one instance with friends or a playgroup. This page covers how to think about that setup, how to get everyone onboarded, and what hardware to expect.
 
----
-
 ## How It Works
 
 OpenMTG uses an admin-managed account model:
@@ -16,8 +14,6 @@ There is no concept of shared collections or visibility between users in the cur
 
 > **Coming in v1.8 - Showroom:** Users will be able to opt in to making their collections and decks visible to others on the same instance.
 > **Coming in v1.9 - Trading:** Formal trade proposals and approvals between accounts on the same instance.
-
----
 
 ## Getting Everyone Set Up
 
@@ -40,8 +36,6 @@ On first launch, OpenMTG prompts for an admin username and password. Complete th
 
 Admins can assign a preferred currency per user from the **User Management** table. This takes effect immediately.
 
----
-
 ## Data Isolation
 
 Each user account is completely separate:
@@ -56,8 +50,6 @@ Each user account is completely separate:
 | Settings (currency, etc.) | No: per-user |
 
 The shared card cache is a performance optimization. Individual card data (quantity, condition, foil, etc.) is always per-user.
-
----
 
 ## Hardware
 
@@ -74,8 +66,6 @@ OpenMTG is lightweight. For a small playgroup, even modest hardware is sufficien
 **CPU:** One or two cores is fine for typical workloads. The price refresh scheduler is the most CPU-intensive background task, but it rate-limits itself to Scryfall's API cap.
 
 **Network:** OpenMTG only needs outbound internet access to reach `api.scryfall.com` and `api.frankfurter.app` (for exchange rates). Inbound access is whatever you expose (LAN-only, Tailscale, or public with a reverse proxy).
-
----
 
 ## Networking Recommendations
 
