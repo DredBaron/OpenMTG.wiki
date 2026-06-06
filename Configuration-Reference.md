@@ -1,5 +1,3 @@
-# Configuration Reference
-
 ## Environment Variables
 
 These are set before launch and will require a container restart to set changes.
