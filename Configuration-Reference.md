@@ -30,4 +30,4 @@ Only Admins have access to the Settings page within the application. This page a
 
 Price Refresh will automatically check the 'freshness' of the oldest cards and update them if they exceed the update interval. This interval can be set anywhere by-hour between 1 hour and 7 days. This update check occurs every 30 minutes.
 
-Scryfall recommends no more than 10 request per second. The setting can be adjusted, but exceeding 10/s risks violating their [API terms](https://scryfall.com/docs/api) and may result in rate limiting or blocks. To respect this rule, the default is set to 1/s. 
+Scryfall recommends no more than 2 request per second. The setting cannot adjusted as to avoid violating Scryfall's [API terms](https://scryfall.com/docs/api).
