@@ -30,8 +30,6 @@ Best used for backups, data analysis, or importing into other tools.
 
 Same fields as JSON, formatted as a spreadsheet. Open directly in Excel, Google Sheets, or any CSV-capable app. Useful for sorting, filtering, and quick lookups outside OpenMTG.
 
----
-
 ## Deck Exports
 
 Accessed from inside any individual deck via the 'Moxfield' and 'JSON' buttons in the top-right corner of the Deck Detail view.
