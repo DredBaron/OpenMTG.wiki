@@ -13,6 +13,7 @@ OpenMTG uses an admin-managed account model:
 There is no concept of shared collections or visibility between users in the current release. Every account is its own silo.
 
 > **Coming in v1.8 - Showroom:** Users will be able to opt in to making their collections and decks visible to others on the same instance.
+
 > **Coming in v1.9 - Trading:** Formal trade proposals and approvals between accounts on the same instance.
 
 ## Getting Everyone Set Up
