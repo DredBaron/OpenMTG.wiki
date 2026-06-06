@@ -1,6 +1,6 @@
 This repository has not received any direct error reports yet, so here are some developmental hiccups that have happened.
 
-### Auth & Accounts
+## Auth & Accounts
 
 - "I was logged out and can't log back in"
 
@@ -14,7 +14,7 @@ OpenMTG does not have open registration. Only admins can create user accounts vi
 
 This requires a database-level fix. Navigate to the Wiki page for [Admin Lockout](https://github.com/DredBaron/OpenMTG/wiki/Admin-Lockout).
 
-### Cards & Importing
+## Cards & Importing
 
 - "Some lines were skipped during import"
 
@@ -32,7 +32,7 @@ If Scryfall has no foil price for that printing, OpenMTG falls back to the non-f
 
 Prices are condition-adjusted using multipliers. An MP card will show less than its listed NM Scryfall price. This is intentional. The displayed price reflects estimated real-world value for that condition, not actual API calls for condition-based pricing.
 
-### Price Refresh
+## Price Refresh
 
 - "Prices haven't updated"
 
@@ -42,7 +42,7 @@ The auto-refresh check runs every 30 minutes and only updates cards older than t
 
 The Scryfall rate limit setting controls how fast bulk refreshes run. The default is 1 request/second to stay within Scryfall's guidelines, a large collection will take time. Increasing this is possible but risks rate limiting or blocks from Scryfall.
 
-### Exports
+## Exports
 
 - "My Moxfield export is missing cards"
 
@@ -52,7 +52,7 @@ Any card not flagged as Commander, Mainboard, or Sideboard won't appear in the c
 
 The filename is generated as `deck.json`, not the deck name. This is cosmetic, rename the file after downloading if needed.
 
-### Data & Persistence
+## Data & Persistence
 
 - "My data disappeared after restarting"
 
