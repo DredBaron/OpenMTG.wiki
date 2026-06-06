@@ -1,5 +1,3 @@
-## Telemetry
-
 OpenMTG does not have access to reliable usage metrics through GitHub or the Scryfall API. To better understand how many people actively use the tool, this optional feature sends a minimal daily usage signal to the OpenMTG development team.
 
 If enabled, a random ID is generated and stored locally in your database. Once per day, a small heartbeat request is sent. This allows the development team to estimate active user counts over time.
