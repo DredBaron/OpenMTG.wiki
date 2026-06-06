@@ -1,5 +1,3 @@
-# Admin Account Recovery
-
 If you are locked out of your admin account, you can reset the password directly against the database. This requires access to the host machine running OpenMTG.
 
 ## Source the environment variables
