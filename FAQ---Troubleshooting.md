@@ -40,7 +40,7 @@ The auto-refresh check runs every 30 minutes and only updates cards older than t
 
 -"Price refresh seems slow"
 
-The Scryfall rate limit setting controls how fast bulk refreshes run. The default is 1 request/second to stay within Scryfall's guidelines, a large collection will take time. Increasing this is possible but risks rate limiting or blocks from Scryfall.
+The Scryfall rate limit is hard-coded to 2 requests/second to stay within Scryfall's guidelines, a large collection will take time. If small collections are still taking longer, consider attaching a log to the Docker image and watching the requests live to determine bottlenecks.
 
 ## Exports
 
