@@ -44,7 +44,7 @@ Authorization: Bearer <token>
 | `/export/` | Collection and deck exports (CSV, Moxfield, JSON) |
 | `/currencies/` | Currency metadata |
 | `/admin/` | User management, currency config, settings |
-| `/settings/` | Per-user settings |
+| `/admin/settings/` | Per-user settings |
 | `/health` | Liveness check, returns `{"status": "ok"}` |
 
 ## Use Cases
