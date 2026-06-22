@@ -18,7 +18,7 @@ This requires a database-level fix. Navigate to the Wiki page for [Admin Lockout
 
 - "Some lines were skipped during import"
 
-Scryfall couldn't resolve the card name. Common causes: misspelling, tokens, art cards, or Alchemy-only cards that aren't in the Scryfall dataset. The import results screen lists exactly which lines failed. Correct the name and re-import those lines. If the card name is 100% correct, the API may be in a rate-limited mode. In this case, please wait about an hour for each card affected.
+Scryfall couldn't resolve the card name. Common causes: misspelling, tokens, art cards, or Alchemy-only cards that aren't in the Scryfall dataset. The import results screen lists exactly which lines failed. Correct the name and re-import those lines. If the card name is 100% correct, the API may be in a rate-limited mode. In this case, please wait a couple minutes before re-trying the affected cards.
 
 - "A card's price shows as '-'"
 
