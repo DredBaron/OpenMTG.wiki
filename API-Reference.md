@@ -47,7 +47,7 @@ Authorization: Bearer <token>
 | `/admin/settings/` | Admin controlled global and user settings |
 | `/health` | Liveness check, returns `{"status": "ok"}` |
 | `/scanner/` | Card quick-lookup enable check |
-| `/showroom/` | Public display of decks and showcased cards |
+| `/showroom/display/{username}` | Public display of decks and showcased cards |
 | `/admin/telemetry/` | Admin-only telemetry status, enable/disable |
 
 ## Use Cases
