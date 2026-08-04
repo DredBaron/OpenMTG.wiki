@@ -54,7 +54,7 @@ Authorization: Bearer <token>
 There is no logout endpoint. Sessions are stateless JWTs, so logging out
 simply discards the stored token client-side. Password changes are
 admin-managed: an admin can set a new password for any user from
-Admin > User Management (Reset Password). See Admin Lockout if no
+Admin > User Management (Reset Password). See [Admin Lockout](https://github.com/DredBaron/OpenMTG/wiki/Admin-Lockout) if no
 admin account is accessible.
 
 ## Use Cases
