@@ -8,6 +8,12 @@ The best way to start is with [Docker Compose](https://docs.docker.com/compose/i
 docker pull ghcr.io/dredbaron/openmtg:latest
 ```
 
+For ARM64 hosts (Raspberry Pi, Apple Silicon, ARM-based VPS), use the ARM64 image:
+
+```bash
+docker pull ghcr.io/dredbaron/openmtg-arm64:latest
+```
+
 ## Create your `.env` environment file
 
 ```env
@@ -17,6 +23,8 @@ DB_PASSWORD=your_secure_password_here
 JWT_SECRET=your_long_random_secret_here
 DATA_PATH=./data
 CONFIG_PATH=./config
+UPLOADS_PATH=./uploads
+TRADES_PATH=./trades
 ```
 
 ## Create the `docker-compose.yml` file
@@ -48,12 +56,16 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${DB_PASSWORD}@db/${POSTGRES_DB}
       JWT_SECRET: ${JWT_SECRET}
       CONFIG_PATH: /config
+      UPLOADS_PATH: /data/uploads
+      TRADES_PATH: /data/trades
       NOTEL: ${NOTEL}
     depends_on:
       db:
         condition: service_healthy
     volumes:
       - ${CONFIG_PATH}:/config
+      - ${UPLOADS_PATH}:/data/uploads
+      - ${TRADES_PATH}:/data/trades
 ```
 
 ## Spin up the container with Docker Compose
