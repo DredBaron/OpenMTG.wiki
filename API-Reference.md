@@ -36,7 +36,7 @@ Authorization: Bearer <token>
 
 | Prefix | Description |
 | ------ | ----------- |
-| `/auth/` | Login, logout, password change by admin |
+| `/auth/` | First-run setup, login, current user info, currency preference |
 | `/cards/` | Scryfall card lookup and cache |
 | `/collection/` | Collection CRUD, import, stats |
 | `/decks/` | Deck management and card assignment |
