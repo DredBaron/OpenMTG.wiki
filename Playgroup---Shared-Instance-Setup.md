@@ -8,9 +8,7 @@ OpenMTG uses an admin-managed account model:
 - **All other accounts** are created by the admin. Users cannot self-register.
 - **Each user's data is fully isolated.** Collections, decks, and wishlists belong to the individual account and are not visible to other users.
 
-There is no concept of shared collections or visibility between users in the current release. Every account is its own silo.
-
-> **Coming in v1.9 - Trading:** Formal trade proposals and approvals between accounts on the same instance.
+**Trading** between accounts on the same instance is supported. Users can propose trades, add cards from their own collection to the offer, and confirm. When both sides confirm, cards transfer automatically. See the [Trading](Trading) page for the full workflow. Trades can be enabled or disabled by an admin from **Admin** > **Settings** > **Feature Toggles**.
 
 ## Getting Everyone Set Up
 
@@ -45,6 +43,8 @@ Each user account is completely separate:
 | Decks | No: per-user |
 | Wishlist | No: per-user |
 | Settings (currency, etc.) | No: per-user |
+| Card photos | No: per-user; trade partners can view each other's photos within a trade |
+| Trade history | No: per-user; each trade is visible to both participants only |
 
 The shared card cache is a performance optimization. Individual card data (quantity, condition, foil, etc.) is always per-user.
 
@@ -58,7 +58,7 @@ OpenMTG is lightweight. For a small playgroup, even modest hardware is sufficien
 | 4–8 | 2 GB | PostgreSQL and background price refresh have room to breathe |
 | 9–15 | 4 GB | Recommended for larger groups, especially if price refresh and active browsing overlap |
 
-**Storage:** Minimal. The PostgreSQL database grows slowly. A collection of 10,000 cards across all users should remain well under 100 MB. Docker images and OS overhead are the main consumers; plan for 4-8 GB total on the host.
+**Storage:** Minimal. The PostgreSQL database grows slowly. A collection of 10,000 cards across all users should remain well under 100 MB. Card photos are stored separately and will grow with usage. Plan accordingly if your group uploads photos frequently. Docker images and OS overhead are the main consumers; plan for 4-8 GB total on the host excluding photos.
 
 **CPU:** One or two cores is fine for typical workloads. The price refresh scheduler is the most CPU-intensive background task, but it rate-limits itself to Scryfall's API cap.
 
