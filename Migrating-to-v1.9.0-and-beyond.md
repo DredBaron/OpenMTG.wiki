@@ -17,3 +17,5 @@ services:
       - ${UPLOADS_PATH:-./uploads}:/data/uploads
       - ${TRADES_PATH:-./trades}:/data/trades
 ```
+
+These new filepath entries are included in the `.env.example` and `docker-compose.yml` template files, so new users will not need to follow these migration steps.
