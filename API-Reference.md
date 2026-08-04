@@ -46,7 +46,8 @@ Authorization: Bearer <token>
 | `/admin/` | User management, currency config, settings |
 | `/admin/settings/` | Admin controlled global and user settings |
 | `/health` | Liveness check, returns `{"status": "ok"}` |
-| `/scanner/` | Card quick-lookup enable check |
+| `/card-search/` | Card quick-lookup enable check |
+| `/trades/` | Trade proposals, confirmations, and card transfers |
 | `/showroom/display/{username}` | Public display of decks and showcased cards |
 | `/admin/telemetry/` | Admin-only telemetry status, enable/disable |
 
