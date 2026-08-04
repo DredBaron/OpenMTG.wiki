@@ -24,8 +24,10 @@ On first launch, OpenMTG prompts for an admin username and password. Complete th
 
 1. Log in as admin
 2. Go to **Admin** > **User Management**
-3. Click **Create User** and fill in the username and a temporary password
-4. Share the URL and credentials with each user, they can change their password from **Settings** after logging in
+3. Click **Create User** and fill in the username and a password
+4. Share the URL and credentials with each user
+
+Note: users cannot currently change their own passwords. If someone wants a different password, an admin sets a new one from Admin > User Management using Reset Password. This means the admin chooses, and therefore knows, every account's password. Treat these as shared-trust credentials and never reuse a password from another service on this instance.
 
 ### Step 4: Set each user's preferred currency (optional)
 
