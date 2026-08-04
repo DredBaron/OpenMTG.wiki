@@ -8,10 +8,12 @@ These are set before launch and will require a container restart to set changes.
 | POSTGRES_USER | No | `openmtg` | PostgreSQL login username. |
 | DB_PASSWORD | Yes | `changeme` | Password for the database user. Change before use! |
 | JWT_SECRET | Yes | `changeme` | Secret key used to sign authentication tokens. Best to generate with `openssl rand -hex 32`. Changing this invalidates ALL active sessions. |
-| DATA_PATH |  No | ./data | Host path where PostgreSQL stores its data volume. Use an absolute path if you want data outside the project directory. |
-| CONFIG_PATH | No | ./config | Host path where app config is persisted. |
+| DATA_PATH |  No | `./data` | Host path where PostgreSQL stores its data volume. Use an absolute path if you want data outside the project directory. |
+| CONFIG_PATH | No | `./config` | Host path where app config is persisted. |
+| UPLOADS_PATH | No | `./uploads` | Host path where card photos are stored. Map this to a volume so photos persist across container restarts. |
+| TRADES_PATH | No | `./trades` | Host path where the trades SQLite database (`trades.db`) is stored. Deleting this file removes trade history without affecting card data. |
 
->NOTE: `DATA_PATH` and `CONFIG_PATH` should both be backed up. `DATA_PATH` is your entire database, and `CONFIG_PATH` holds whatever the admin panel writes to disk.
+>NOTE: `DATA_PATH`, `CONFIG_PATH`, `UPLOADS_PATH`, and `TRADES_PATH` should all be backed up. `DATA_PATH` is your entire card database. `CONFIG_PATH` holds admin panel settings. `UPLOADS_PATH` holds card photos. `TRADES_PATH` holds trade history.
 
 ## Docker / Port configuration
 
