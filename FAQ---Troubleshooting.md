@@ -57,3 +57,13 @@ The filename is generated as `deck.json`, not the deck name. This is cosmetic, r
 - "My data disappeared after restarting"
 
 Check that `DATA_PATH` in `.env` is not a relative path that wasn't preserved, or the volume wasn't mounted correctly. `DATA_PATH` must point to a stable location and the directory must exist on the host before starting the stack.
+
+## Home Assistant Integration
+
+- "I get a certificate verify failed error when sending a test event"
+
+Your Home Assistant target URL uses a self-signed or internally-issued certificate. Toggle **Skip TLS certificate verification** on that credential.
+
+- "curl or my REST sensor returns 404 Not Found"
+
+You may have pointed Home Assistant at its own webhook address instead of OpenMTG's. The endpoint `/api/webhook/...` is used separately by both OpenMTG and Home Assistant, and can easily be conflated.
