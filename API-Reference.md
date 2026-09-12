@@ -50,6 +50,8 @@ Authorization: Bearer <token>
 | `/trades/` | Trade proposals, confirmations, and card transfers |
 | `/showroom/display/{username}` | Public display of decks and showcased cards |
 | `/admin/telemetry/` | Admin-only telemetry status, enable/disable |
+| `/webhooks/` | Manage your own Home Assistant webhook credentials |
+| `/api/webhook/{username}/{webhook_id}/stats` | Bearer-authenticated pull endpoint for collection stats, not a session endpoint |
 
 There is no logout endpoint. Sessions are stateless JWTs, so logging out
 simply discards the stored token client-side. Password changes are
@@ -59,17 +61,13 @@ admin account is accessible.
 
 ## Use Cases
 
-**Home Assistant / custom dashboards**
+**Home Assistant integration**
 
-The `/collection/stats` and `/wishlist/` endpoints return structured JSON suitable for Home Assistant template sensors or any REST-capable dashboard.
+OpenMTG has a dedicated, credential-based Home Assistant integration: per-user webhook credentials push trade and wishlist-price events to Home Assistant, and a bearer-authenticated pull endpoint (`GET /api/webhook/{username}/{webhook_id}/stats`) serves live collection stats without needing a login session.
 
-**Scripts and automation**
+**Other dashboards and scripts**
 
-Authenticate once to get a token, then use any HTTP client (`curl`, `httpx`, `requests`) against any endpoint. The collection import endpoint (`POST /collection/import`) is useful for bulk operations.
-
-**HACS / Home Assistant integration (planned for v1.10)**
-
-The API is the foundation for the planned Home Assistant integration. Anyone building toward that can use the live docs to explore available data today.
+For anything besides Home Assistant, `/collection/stats` and `/wishlist/` return structured JSON suitable for any REST-capable dashboard, and any endpoint can be scripted against with `curl`, `httpx`, `requests`, etc. after authenticating once for a token. The collection import endpoint (`POST /collection/import`) is useful for bulk operations.
 
 ## Rate Limiting
 
