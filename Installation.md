@@ -47,10 +47,16 @@ DATA_PATH=./data
 # Only used with docker-compose.sqlite.yml
 SQLITE_PATH=./sqlite-data
 
+# Replace with the output of `openssl rand -hex 32`. Placeholders and values
+# shorter than 32 characters are refused at startup.
 JWT_SECRET=your_long_random_secret_here
 CONFIG_PATH=./config
 UPLOADS_PATH=./uploads
 TRADES_PATH=./trades
+
+# Only if OpenMTG is behind your own reverse proxy: the proxy's address.
+# See "Behind a reverse proxy" below. Leave empty otherwise.
+TRUSTED_PROXIES=
 ```
 
 ## Create the `docker-compose.yml` file
@@ -83,6 +89,7 @@ services:
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${DB_PASSWORD}@db/${POSTGRES_DB}
       JWT_SECRET: ${JWT_SECRET}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
       CONFIG_PATH: /config
       UPLOADS_PATH: /data/uploads
       NOTEL: ${NOTEL}
@@ -110,6 +117,7 @@ services:
     environment:
       DATABASE_URL: sqlite:////data/db/openmtg.db
       JWT_SECRET: ${JWT_SECRET}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
       CONFIG_PATH: /config
       UPLOADS_PATH: /data/uploads
       NOTEL: ${NOTEL}
@@ -131,6 +139,66 @@ Or, if you created `docker-compose.sqlite.yml` instead:
 ```bash
 docker compose -f docker-compose.sqlite.yml up
 ```
+
+## Behind a reverse proxy (optional)
+
+If you serve OpenMTG through your own reverse proxy (Caddy, Traefik, Nginx Proxy Manager, a Cloudflare Tunnel, ...), set `TRUSTED_PROXIES` to the proxy's address. Otherwise every user appears to come from the proxy and shares one address for login lockouts and rate limits. See [Running behind a reverse proxy](Configuration-Reference#running-behind-a-reverse-proxy) for how it works and how to find the address for other setups.
+
+Example: Caddy in the same compose project, on its own network with a fixed address. Add this to your `docker-compose.yml`, keeping the rest of the `app` service as it is:
+
+```docker
+services:
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+    networks:
+      proxy:
+        ipv4_address: 172.30.0.2
+
+  app:
+    # ...everything from above, plus:
+    networks:
+      - default   # keeps the app on the network the database uses
+      - proxy
+
+networks:
+  proxy:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+volumes:
+  caddy_data:
+```
+
+`Caddyfile`, with your own domain:
+
+```
+mtg.example.com {
+    reverse_proxy app:80
+}
+```
+
+And in `.env`:
+
+```env
+TRUSTED_PROXIES=172.30.0.2
+```
+
+Start everything with `docker compose up -d`, open OpenMTG through the proxy, then check what it sees:
+
+```bash
+docker exec openmtg tail -n 5 /var/log/nginx/access.log
+```
+
+Each line should start with your own address, not `172.30.0.2`. Once everyone uses the proxy you can remove the app's `ports:` mapping. If you keep it, people connecting directly still work, but they can't choose the address OpenMTG records for them.
 
 ## User Settings via Admin panel
 
