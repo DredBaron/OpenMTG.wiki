@@ -44,6 +44,7 @@ Each user account is completely separate:
 | Collection entries | No: per-user |
 | Decks | No: per-user |
 | Wishlist | No: per-user |
+| Locations | No: per-user |
 | Settings (currency, etc.) | No: per-user |
 | Card photos | No: per-user; trade partners can view each other's photos within a trade |
 | Trade history | No: per-user; each trade is visible to both participants only |
