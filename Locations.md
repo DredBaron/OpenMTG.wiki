@@ -101,7 +101,7 @@ Deleting a location never deletes cards or decks. Its cards and decks are left w
 
 ## Feature Toggles
 
-An admin can enable or disable Locations from **Settings** > **Feature Toggles**. It is disabled by default.
+An admin can enable or disable Locations from **Admin** > **Settings** > **Feature Toggles**. It is disabled by default.
 
 When disabled:
 
