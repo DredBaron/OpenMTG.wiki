@@ -40,6 +40,7 @@ Authorization: Bearer <token>
 | `/cards/` | Scryfall card lookup and cache |
 | `/collection/` | Collection CRUD, import, stats |
 | `/decks/` | Deck management and card assignment |
+| `/locations/` | Locations and custom location types (when enabled by an admin) |
 | `/wishlist/` | Wishlist management and price history |
 | `/export/` | Collection and deck exports (CSV, Moxfield, JSON) |
 | `/currencies/` | Currency metadata |
