@@ -62,7 +62,7 @@ When both parties confirm:
 1. The server validates that each card being offered still exists in the source collection in the required quantity.
 2. For each card transferred:
    - The source entry's quantity is decremented. If it reaches zero, the entry is deleted.
-   - The destination collection is searched for a matching entry (same card, foil flag, condition, and language). If found, quantity is incremented. If not found, a new entry is created.
+   - The destination collection is searched for a matching entry (same card, foil flag, condition, and language, with no [location](Locations)). If found, quantity is incremented. If not found, a new entry is created.
 3. The entire operation is atomic. If any validation fails, no cards move.
 
 Trade items store a denormalized snapshot of each card (name, image, price, foil, condition) at the time of the trade. This means trade history remains accurate even if cards are later edited or deleted.
